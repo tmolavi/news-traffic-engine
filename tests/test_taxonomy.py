@@ -12,6 +12,17 @@ class TestTagTaxonomy:
         assert sanitizer.is_valid_entity_tag("کار") is False
         assert sanitizer.is_valid_entity_tag("۱۴۰۵") is False
 
+    def test_calendar_date_rejection(self):
+        sanitizer = NewsTagSanitizer()
+        assert sanitizer.is_valid_entity_tag("سه شنبه ۳ آذر") is False
+        assert sanitizer.is_valid_entity_tag("۳ آذر") is False
+        assert sanitizer.is_valid_entity_tag("دوشنبه ۱۴ آبان") is False
+        assert sanitizer.is_valid_entity_tag("روز شنبه ۲۵ اسفند") is False
+        # Genuine entities with date words or media aggregators must remain valid
+        assert sanitizer.is_valid_entity_tag("تعطیلی شنبه") is True
+        assert sanitizer.is_valid_entity_tag("قطره") is True
+        assert sanitizer.is_valid_entity_tag("اخبار قطره") is True
+
     def test_brand_name_rejection(self):
         sanitizer = NewsTagSanitizer(brand_names=["ایونا نیوز", "نگاه ایرانیان نیوز"])
         assert sanitizer.is_brand("ایونا نیوز") is True

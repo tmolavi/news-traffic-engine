@@ -66,7 +66,12 @@ class NewsTagSanitizer:
         if re.match(r'^[0-9۰-۹\s\-_]+$', norm):
             return False
 
-        # 3. Reject Brand Names
+        # 3. Reject pure calendar dates (e.g. "سه شنبه ۳ آذر", "۳ آذر", "دوشنبه ۱۴ آبان")
+        date_pattern = r'^(?:روز\s+)?(?:شنبه|یکشنبه|دوشنبه|سه\s*شنبه|چهارشنبه|پنجشنبه|جمعه)?\s*[0-9۰-۹\s\-_]*(?:فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)\s*[0-9۰-۹\s\-_]*$'
+        if re.match(date_pattern, norm):
+            return False
+
+        # 4. Reject Brand Names
         if self.is_brand(raw):
             return False
 
