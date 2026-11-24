@@ -6,6 +6,6 @@ Developed by Taghi Molavi (https://molavi.pro) in collaboration with Inten (http
 __version__ = "1.1.0"
 __author__ = "Taghi Molavi <contact@molavi.pro>"
 
-from .taxonomy import NewsTagSanitizer, TagTaxonomyPolicy, TagHubMetadata
+from .taxonomy import NewsTagSanitizer, TagTaxonomyPolicy, TagHubMetadata, DatabaseHygieneAuditor
 
-__all__ = ["NewsTagSanitizer", "TagTaxonomyPolicy", "TagHubMetadata"]
+__all__ = ["NewsTagSanitizer", "TagTaxonomyPolicy", "TagHubMetadata", "DatabaseHygieneAuditor"]

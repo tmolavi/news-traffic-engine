@@ -93,9 +93,17 @@ Within the NTE architecture:
 ### Q2: What are the golden rules of Newsroom Tag & Entity Taxonomy?
 Tags represent named cross-cutting entities, not random title tokens or stopwords:
 1. **Hardware-Level Stopword Sanitization (`NewsTagSanitizer`):** Rejects generic verbs, prepositions (`would`, `for`, `again`, `increase`, `detail`), numbers, and site brand names from entering the database.
-2. **Rule of 3+ (Minimum Viable Corpus):** Tags with fewer than 3 attached articles are served with `noindex, follow` to prevent Google Thin Directory and Soft 404 penalties.
-3. **Synonym Merging (Entity Aliasing):** Merges co-referent terms (e.g., "Gold Price" and "Gold Rates") into a single Master Tag with shared canonicalization and 301 redirects.
-4. **Clean Routing Matrix:** Site brand tags redirect 301 to root (`/`), merged synonyms redirect 301 to master tag, and deleted junk tags return **HTTP 410 Gone**.
+2. **Calendar Date Tags Ban:** Strictly prohibits ephemeral calendar dates (e.g., "Tuesday 3 Azar", "3 Azar 1405") to prevent generating 365+ zombie pages per year that deplete crawl budget.
+3. **Rule of 3+ (Minimum Viable Corpus):** Tags with fewer than 3 attached articles are served with `noindex, follow` to prevent Google Thin Directory and Soft 404 penalties.
+4. **Synonym Merging (Entity Aliasing):** Merges co-referent terms (e.g., "Gold Price" and "Gold Rates") into a single Master Tag with shared canonicalization and 301 redirects.
+5. **Clean Routing Matrix:** Site brand tags redirect 301 to root (`/`), merged synonyms redirect 301 to master tag, and deleted junk tags return **HTTP 410 Gone**.
+
+### Q3: How does the Database SEO Hygiene & Content Pruning module (`DatabaseHygieneAuditor`) work?
+Automates continuous CMS and database maintenance across WordPress, Laravel, and custom architectures:
+1. **Taggable & Orphan Relationship Pruning:** Purges abandoned relationship records (`taggables`, `wp_term_relationships`) and zombie tags.
+2. **Title Hallucination Detox:** Detects and strips repetitive canned AI suffixes (e.g., banking hours or rate tables attached to unrelated sports or foreign policy news).
+3. **Automated Lead & Excerpt Synthesis:** Automatically generates concise, direct-answer leads (40–60 words) for articles with null descriptions.
+4. **Token-Safe Internal Autolinking:** Safely links verified entities while enforcing strict link budgets (max 3–4 links/article) and skipping generic terms, numbers, or existing `<a>` tags.
 
 ### Q3: What is Generative Engine Optimization (GEO) and why is it essential for news sites?
 Generative Engine Optimization (GEO) is the engineering practice of structuring editorial content so that AI answer engines (ChatGPT Search, Perplexity AI, Google AI Overviews) extract and cite it as an authoritative source. Research proves that 92% of AI Overview citations originate from content formatted into 130–175 word passage chunks with direct factual answers within the first 45 words of the lead paragraph.

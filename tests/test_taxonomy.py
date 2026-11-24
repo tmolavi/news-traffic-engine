@@ -1,5 +1,6 @@
 import pytest
 from engine.taxonomy.tag_architect import NewsTagSanitizer, TagTaxonomyPolicy, TagHubMetadata
+from engine.taxonomy.hygiene import DatabaseHygieneAuditor
 
 
 class TestTagTaxonomy:
@@ -57,3 +58,35 @@ class TestTagTaxonomy:
         meta = TagHubMetadata.build_dynamic_meta("حقوق معلمان", "ایونا نیوز", "1405/08/24")
         assert "حقوق معلمان" in meta["title"]
         assert "1405/08/24" in meta["title"]
+
+    def test_database_hygiene_clean_title(self):
+        auditor = DatabaseHygieneAuditor()
+        raw = "بازگشت بیرانوند به پرسپولیس چقدر جدی است؟؛ فهرست کامل و ساعت کاری شعب اعلام شد"
+        clean = auditor.clean_title(raw)
+        assert clean == "بازگشت بیرانوند به پرسپولیس چقدر جدی است؟"
+        assert "ساعت کاری" not in clean
+
+    def test_database_hygiene_lead_synthesis(self):
+        auditor = DatabaseHygieneAuditor()
+        html = "<p>به گزارش خبرنگار ما، پرونده خانه وحشت وارد فاز تازه ای شده است و مراجع قضایی در حال بررسی مدارک هستند.</p>"
+        lead = auditor.synthesize_lead(html)
+        assert "پرونده خانه وحشت" in lead
+        assert "<p>" not in lead
+
+    def test_safe_autolink_budget_and_filtering(self):
+        auditor = DatabaseHygieneAuditor()
+        content = "<p>تحقیقات درباره حقوق معلمان و وضعیت چهار متهم پرونده ادامه دارد.</p>"
+        entities = [
+            {"name": "حقوق معلمان", "url": "/tag/teachers-salary"},
+            {"name": "چهار", "url": "/tag/four"}, # Banned word
+            {"name": "تحقیقات", "url": "/tag/investigation"}, # Banned word
+        ]
+        result = auditor.safe_autolink(content, entities, max_links=2)
+        assert '<a href="/tag/teachers-salary"' in result
+        assert '<a href="/tag/four"' not in result
+        assert '<a href="/tag/investigation"' not in result
+
+    def test_pruned_tag_status_code(self):
+        assert DatabaseHygieneAuditor.get_http_status_for_pruned_tag(is_brand=True, is_synonym=False, is_junk_or_zombie=False) == 301
+        assert DatabaseHygieneAuditor.get_http_status_for_pruned_tag(is_brand=False, is_synonym=True, is_junk_or_zombie=False) == 301
+        assert DatabaseHygieneAuditor.get_http_status_for_pruned_tag(is_brand=False, is_synonym=False, is_junk_or_zombie=True) == 410
