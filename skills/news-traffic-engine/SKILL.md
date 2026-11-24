@@ -143,13 +143,17 @@ print(builder.to_json_ld_script_tag(schema))
 
 ---
 
-### Workflow D: Dispatch Instant Indexing
-Submit URLs directly to Google Indexing API and IndexNow:
-```bash
-# Google Indexing API:
-python3 -m engine.cli index-url --url "https://news.example.com/breaking-event" --provider google
+### Workflow D: Dispatch Instant Indexing (Google Guidelines Compliant)
+> [!IMPORTANT]
+> **Google Search Central Indexing API Policy:**  
+> The Google Indexing API is officially restricted to pages with `BroadcastEvent` (live streams/breaking updates), `JobPosting`, or one-off submissions of major **Entity Topic Hubs** and `URL_DELETED` notices.  
+> Standard recurring news articles MUST be submitted via **Google News XML Sitemaps (`<news:news>`)** and **IndexNow** to prevent quota penalties and crawl bans.
 
-# IndexNow (Bing, Yahoo, Yandex):
+```bash
+# Topic Hub / Major Entity submission to Google Indexing API:
+python3 -m engine.cli index-url --url "https://news.example.com/tag/central-bank" --provider google
+
+# IndexNow (Bing, Yahoo, Yandex, Naver) for all breaking news:
 python3 -m engine.cli index-url --url "https://news.example.com/breaking-event" --provider indexnow
 ```
 
@@ -168,7 +172,28 @@ with open("public/news-sitemap.xml", "w", encoding="utf-8") as f:
 
 ---
 
-### Workflow F: Omnichannel Syndication via n8n
+### Workflow F: Newsroom Entity Taxonomy & Tag Architecture Governance
+Enforce Google Search Central standards on tag lifecycle, stopword removal, Rule of 3+, and synonym aliasing:
+```python
+from engine.taxonomy import NewsTagSanitizer, TagTaxonomyPolicy, TagHubMetadata
+
+sanitizer = NewsTagSanitizer(brand_names=["ایونا نیوز", "نگاه ایرانیان نیوز"])
+
+# 1. Filter out stopwords, generic verbs, and site brand names
+clean_tags = sanitizer.filter_tags(["خواهد", "برای", "حقوق معلمان", "ایونا نیوز", "ترمیم حقوق"])
+# -> ['حقوق معلمان', 'ترمیم حقوق']
+
+# 2. Enforce Rule of 3+ (Minimum Viable Corpus)
+robots_directive = TagTaxonomyPolicy.get_index_directive(article_count=2)
+# -> 'noindex, follow' (Keeps thin tags out of Google index until 3+ articles exist)
+
+# 3. Dynamic Temporal Meta Titles & OG Fallback
+meta = TagHubMetadata.build_dynamic_meta("حقوق معلمان", "ایونا نیوز")
+```
+
+---
+
+### Workflow G: Omnichannel Syndication via n8n
 Import the pre-configured workflow from:
 `engine/syndication/n8n_news_syndication_workflow.json`
 * **Trigger:** Webhook from WordPress, Ghost, or Laravel on `post_published`.

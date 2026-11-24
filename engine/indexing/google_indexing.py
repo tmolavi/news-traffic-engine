@@ -27,11 +27,41 @@ class GoogleIndexingClient:
             except Exception:
                 pass
 
-    def prepare_payload(self, url: str, action: str = "URL_UPDATED") -> Dict[str, Any]:
-        """Prepare the JSON payload expected by Google Indexing API."""
+    @staticmethod
+    def validate_submission_eligibility(
+        url: str,
+        is_topic_hub: bool = False,
+        is_live_broadcast: bool = False,
+        action: str = "URL_UPDATED"
+    ) -> Dict[str, Any]:
+        """
+        Validate URL dispatch against Google Search Central Indexing API guidelines.
+
+        Google Official Guidelines:
+        The Indexing API is strictly intended for JobPosting or BroadcastEvent (live video/breaking events),
+        or one-off submissions of major Entity Topic Hubs and URL_DELETED notifications.
+        Standard recurring news articles MUST use Google News XML Sitemaps (<news:news>) and IndexNow.
+        """
+        if action == "URL_DELETED" or is_topic_hub or is_live_broadcast:
+            return {
+                "eligible": True,
+                "recommended_channel": "google_indexing_api",
+                "reason": "Authorized entity hub, live event, or URL_DELETED notification."
+            }
+
+        return {
+            "eligible": False,
+            "recommended_channel": "google_news_sitemap_and_indexnow",
+            "reason": "Standard news articles should use Google News XML Sitemap + IndexNow to comply with Google guidelines."
+        }
+
+    def prepare_payload(self, url: str, action: str = "URL_UPDATED", is_topic_hub: bool = False, is_live_broadcast: bool = False) -> Dict[str, Any]:
+        """Prepare the JSON payload expected by Google Indexing API with compliance check."""
+        audit = self.validate_submission_eligibility(url, is_topic_hub, is_live_broadcast, action)
         return {
             "url": url.strip(),
             "type": action,  # URL_UPDATED or URL_DELETED
+            "compliance_audit": audit,
         }
 
     def publish_url_mock(self, url: str, action: str = "URL_UPDATED") -> Dict[str, Any]:

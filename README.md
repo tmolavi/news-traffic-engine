@@ -84,10 +84,20 @@ client.publish_url_mock(url)
 
 ## ❓ Frequently Asked Questions (FAQ) — GEO & Newsroom Growth
 
-### Q1: How does the Google Indexing API reduce news indexing time to under 15 minutes?
-The Google Indexing API bypasses conventional web crawler queues by allowing publishers to notify Google directly of newly created or updated URLs. When a news article URL is submitted through the API, Googlebot schedules high-priority crawl execution within 5 to 15 minutes, enabling breaking news to qualify for **Google Top Stories** and real-time search carousels.
+### Q1: What is the compliant strategy for Google Indexing API according to official guidelines?
+According to official **Google Search Central** guidelines, the Google Indexing API is strictly intended for pages containing `BroadcastEvent` (live video/event streams), `JobPosting`, or one-off submissions of major **Entity Topic Hubs** and `URL_DELETED` notices. Spamming normal recurring news articles to the API risks quota exhaustion and algorithmic penalties.  
+Within the NTE architecture:
+* **Routine Daily News:** Dispatched via **Google News XML Sitemaps (`<news:news>`)** with a 48-hour freshness filter, alongside the **IndexNow protocol** (for Bing, Yandex, Naver).
+* **High-Value Entity Hubs, Live Event Feeds & 410 Gone Notices:** Directly submitted to the **Google Indexing API** to ensure instant discovery without policy violations.
 
-### Q2: What is Generative Engine Optimization (GEO) and why is it essential for news sites?
+### Q2: What are the golden rules of Newsroom Tag & Entity Taxonomy?
+Tags represent named cross-cutting entities, not random title tokens or stopwords:
+1. **Hardware-Level Stopword Sanitization (`NewsTagSanitizer`):** Rejects generic verbs, prepositions (`would`, `for`, `again`, `increase`, `detail`), numbers, and site brand names from entering the database.
+2. **Rule of 3+ (Minimum Viable Corpus):** Tags with fewer than 3 attached articles are served with `noindex, follow` to prevent Google Thin Directory and Soft 404 penalties.
+3. **Synonym Merging (Entity Aliasing):** Merges co-referent terms (e.g., "Gold Price" and "Gold Rates") into a single Master Tag with shared canonicalization and 301 redirects.
+4. **Clean Routing Matrix:** Site brand tags redirect 301 to root (`/`), merged synonyms redirect 301 to master tag, and deleted junk tags return **HTTP 410 Gone**.
+
+### Q3: What is Generative Engine Optimization (GEO) and why is it essential for news sites?
 Generative Engine Optimization (GEO) is the engineering practice of structuring editorial content so that AI answer engines (ChatGPT Search, Perplexity AI, Google AI Overviews) extract and cite it as an authoritative source. Research proves that 92% of AI Overview citations originate from content formatted into 130–175 word passage chunks with direct factual answers within the first 45 words of the lead paragraph.
 
 ### Q3: What technical criteria are mandatory for a news article to appear in Google Discover?
