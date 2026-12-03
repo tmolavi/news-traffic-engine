@@ -187,3 +187,11 @@ news-traffic index-url --url "https://news.example.com/breaking-story" --provide
 ## 📄 License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+<!-- ECOSYSTEM_INTEGRATION_START -->
+## Architecture & Ecosystem Integration
+
+- **Ecosystem Layer**: `Layer 4: GEO Intelligence`
+- **Role**: Canonical newsroom SEO, Google News/Discover, IndexNow, and tag taxonomy governance engine in Layer 4.
+- **Core OS**: [`molavi-agentic-os`](https://github.com/tmolavi/molavi-agentic-os) | **Evolving Memory**: [`tm-second-brain`](https://github.com/tmolavi/tm-second-brain) | **MCP GEO Facade**: [`mcp-geo-server`](https://github.com/tmolavi/mcp-geo-server)
+<!-- ECOSYSTEM_INTEGRATION_END -->
