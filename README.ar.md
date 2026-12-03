@@ -106,3 +106,11 @@ news-traffic audit-geo \
 ## 📄 الترخيص (License)
 
 هذا المشروع منشور تحت رخصة **MIT** المفتوحة. طالع ملف [LICENSE](LICENSE) لمزيد من التفاصيل.
+
+<!-- ECOSYSTEM_INTEGRATION_START -->
+## البنية المعمارية والتكامل في المنظومة
+
+- **Ecosystem Layer**: `Layer 4: GEO Intelligence`
+- **Role**: محرك SEO لغرف الأخبار وGoogle News/Discover وIndexNow وحوكمة التصنيفات في الطبقة الرابعة.
+- **Core OS**: [`molavi-agentic-os`](https://github.com/tmolavi/molavi-agentic-os) | **Evolving Memory**: [`tm-second-brain`](https://github.com/tmolavi/tm-second-brain) | **MCP GEO Facade**: [`mcp-geo-server`](https://github.com/tmolavi/mcp-geo-server)
+<!-- ECOSYSTEM_INTEGRATION_END -->
