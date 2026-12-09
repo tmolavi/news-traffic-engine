@@ -3,6 +3,8 @@
 ![News Traffic Engine Banner](assets/news-traffic-engine-banner.svg)
 
 # ⚡ Haber Trafiği Motoru (News Traffic Engine)
+
+**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
 ### Haber Siteleri İçin Otonom Yapay Zekâ Trafik Artırma, Anlık Google News İndeksleme, Üretken Arama Optimizasyonu (GEO) ve Google Discover Büyüme Çerçevesi
 
 [![CI](https://github.com/tmolavi/news-traffic-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/tmolavi/news-traffic-engine/actions)
@@ -114,3 +116,14 @@ Bu proje **MIT Lisansı** ile lisanslanmıştır — ayrıntılar için [LICENSE
 - **Role**: Katman 4 içinde haber odası SEO, Google News/Discover, IndexNow ve etiket taksonomisi yönetişim motoru.
 - **Core OS**: [`molavi-agentic-os`](https://github.com/tmolavi/molavi-agentic-os) | **Evolving Memory**: [`tm-second-brain`](https://github.com/tmolavi/tm-second-brain) | **MCP GEO Facade**: [`mcp-geo-server`](https://github.com/tmolavi/mcp-geo-server)
 <!-- ECOSYSTEM_INTEGRATION_END -->
+
+---
+
+## Yapay Zeka Modelleri, API'ler ve Entegrasyonlar
+
+Bu depo [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md) belgesindeki sağlayıcıdan bağımsız standardı izler. OpenAI, Google Gemini, Anthropic Claude, DeepSeek, Qwen, Groq, OpenRouter veya yerel Ollama sağlayıcılarını ortam değişkenleriyle yapılandırabilirsiniz; deterministik özellikler ücretli API anahtarı olmadan çalışır.
+
+## İlgili Araştırmalar ve Makaleler (Molavi.pro)
+
+- **[Haber Sitelerinin Trafiği Neden Düştü ve Yapay Zeka ile Nasıl Kurtarılır?](https://molavi.pro/tr/notes/news-traffic-engine-newsroom-growth)**
+- **[Haber Merkezi Otomasyon Sistemi: Mimari, CMS ve ROI](https://molavi.pro/tr/notes/newsroom-automation-system)**

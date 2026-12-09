@@ -3,6 +3,8 @@
 ![News Traffic Engine Banner](assets/news-traffic-engine-banner.svg)
 
 # ⚡ محرك حركة المرور الإخبارية (News Traffic Engine)
+
+**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
 ### إطار عمل وكلاء الذكاء الاصطناعي لأتمتة حركة المرور الإخبارية، الفهرسة الفورية في Google News، وتحسين محركات التوليد (GEO) والظهور في Google Discover
 
 [![CI](https://github.com/tmolavi/news-traffic-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/tmolavi/news-traffic-engine/actions)
@@ -114,3 +116,14 @@ news-traffic audit-geo \
 - **Role**: محرك SEO لغرف الأخبار وGoogle News/Discover وIndexNow وحوكمة التصنيفات في الطبقة الرابعة.
 - **Core OS**: [`molavi-agentic-os`](https://github.com/tmolavi/molavi-agentic-os) | **Evolving Memory**: [`tm-second-brain`](https://github.com/tmolavi/tm-second-brain) | **MCP GEO Facade**: [`mcp-geo-server`](https://github.com/tmolavi/mcp-geo-server)
 <!-- ECOSYSTEM_INTEGRATION_END -->
+
+---
+
+## نماذج الذكاء الاصطناعي وواجهات API والتكاملات
+
+يتبع هذا المستودع البنية المستقلة عن المزود المحددة في [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md). يمكنك تهيئة OpenAI أو Google Gemini أو Anthropic Claude أو DeepSeek أو Qwen أو Groq أو OpenRouter أو Ollama المحلي عبر متغيرات البيئة، بينما تعمل المزايا الحتمية دون أي مفاتيح مدفوعة.
+
+## أبحاث ومقالات ذات صلة على Molavi.pro
+
+- **[لماذا تراجعت زيارات المواقع الإخبارية وكيف نستعيدها عبر الذكاء الاصطناعي؟](https://molavi.pro/ar/notes/news-traffic-engine-newsroom-growth)**
+- **[نظام أتمتة غرف الأخبار: البنية الهندسية وتكامل ووردبريس](https://molavi.pro/ar/notes/newsroom-automation-system)**

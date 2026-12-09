@@ -3,6 +3,8 @@
 ![News Traffic Engine Banner](assets/news-traffic-engine-banner.svg)
 
 # ⚡ News Traffic Engine (NTE)
+
+**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
 ### Autonomous AI Agent Framework for Newsroom Traffic, Instant Google News Indexing, Generative Engine Optimization (GEO) & Google Discover Growth
 
 [![CI](https://github.com/tmolavi/news-traffic-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/tmolavi/news-traffic-engine/actions)
@@ -195,3 +197,14 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 - **Role**: Canonical newsroom SEO, Google News/Discover, IndexNow, and tag taxonomy governance engine in Layer 4.
 - **Core OS**: [`molavi-agentic-os`](https://github.com/tmolavi/molavi-agentic-os) | **Evolving Memory**: [`tm-second-brain`](https://github.com/tmolavi/tm-second-brain) | **MCP GEO Facade**: [`mcp-geo-server`](https://github.com/tmolavi/mcp-geo-server)
 <!-- ECOSYSTEM_INTEGRATION_END -->
+
+---
+
+## AI Models, APIs & Integrations
+
+This repository follows the provider-agnostic architecture defined in [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md). You can configure OpenAI, Google Gemini, Anthropic Claude, DeepSeek, Qwen, Groq, Cerebras, Mistral, OpenRouter, or local Ollama via environment variables without modifying core logic, and deterministic features run with zero paid API keys.
+
+## Related Research & Articles
+
+- **[Why News Traffic Is Collapsing — And How AI Can Rebuild It](https://molavi.pro/notes/news-traffic-engine-newsroom-growth)**
+- **[Newsroom Automation System: Architecture, CMS & ROI](https://molavi.pro/notes/newsroom-automation-system)**

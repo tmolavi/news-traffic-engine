@@ -3,6 +3,8 @@
 ![بنر موتور ترافیک خبری](assets/news-traffic-engine-banner.svg)
 
 # ⚡ موتور ترافیک خبری (News Traffic Engine)
+
+**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
 ### فریم‌ورک خودکار هوش مصنوعی برای انفجار ترافیک خبرگزاری‌ها، ایندکس آنی گوگل نیوز، بهینه‌سازی موتورهای هوش مصنوعی (GEO) و فتح گوگل دیسکاور
 
 [![CI](https://github.com/tmolavi/news-traffic-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/tmolavi/news-traffic-engine/actions)
@@ -135,3 +137,14 @@ news-traffic audit-geo \
 - **Role**: موتور مرجع سئو تحریریه، Google News/Discover، IndexNow و حاکمیت تگ‌ها در لایه ۴ اکوسیستم.
 - **Core OS**: [`molavi-agentic-os`](https://github.com/tmolavi/molavi-agentic-os) | **Evolving Memory**: [`tm-second-brain`](https://github.com/tmolavi/tm-second-brain) | **MCP GEO Facade**: [`mcp-geo-server`](https://github.com/tmolavi/mcp-geo-server)
 <!-- ECOSYSTEM_INTEGRATION_END -->
+
+---
+
+## مدل‌های هوش مصنوعی، APIها و یکپارچه‌سازی‌ها
+
+این مخزن از معماری مستقل از ارائه‌دهنده در سند [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md) پیروی می‌کند. می‌توانید ارائه‌دهندگان OpenAI، Google Gemini، Anthropic Claude، DeepSeek، Qwen، Groq، OpenRouter یا Ollama محلی را از طریق متغیرهای محیطی تنظیم کنید و قابلیت‌های قطعی بدون کلید پولی اجرا می‌شوند.
+
+## پژوهش‌ها و مقالات مرتبط در Molavi.pro
+
+- **[چرا ترافیک خبرگزاری‌ها سقوط کرد و چگونه با هوش مصنوعی آن را نجات دهیم؟](https://molavi.pro/fa/notes/news-traffic-engine-newsroom-growth)**
+- **[سیستم اتوماسیون تحریریه خبر: اتصال وردپرس و بازگشت سرمایه](https://molavi.pro/fa/notes/newsroom-automation-system)**
