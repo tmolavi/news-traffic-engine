@@ -208,3 +208,13 @@ This repository follows the provider-agnostic architecture defined in [`docs/MOL
 
 - **[Why News Traffic Is Collapsing — And How AI Can Rebuild It](https://molavi.pro/notes/news-traffic-engine-newsroom-growth)**
 - **[Newsroom Automation System: Architecture, CMS & ROI](https://molavi.pro/notes/newsroom-automation-system)**
+
+---
+
+## Production Case Study: IVNA News (Negahe Iranian News)
+
+This repository has been deployed in production on **[IVNA (Negahe Iranian News)](https://negaheiraniannews.ir/)**, one of Iran's top 10 independent news media outlets, as part of a full-stack GEO, hybrid human + AI newsroom, and search/AI visibility turnaround:
+
+- **English Case Study:** [IVNA News Case Study — Top-10 Media & AI Answer Reference](https://molavi.pro/en/notes/ivna-news-geo-ai-newsroom-case-study)
+- **Persian Case Study (فارسی):** [مطالعه موردی ایونا (IVNA) — نگاه ایرانیان نیوز](https://molavi.pro/fa/notes/ivna-news-geo-ai-newsroom-case-study)
+- **Technical Evidence & Crawl Diagnostics:** [Molavi Pro Technical Proof](https://molavi.pro/en/proof#cases)
